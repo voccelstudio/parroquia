@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parroquia San José - Reservas y Donaciones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8d5a3;
+            --dark: #1a1a2e;
+            --navy: #16213e;
+            --cream: #f8f5f0;
+            --white: #ffffff;
+            --text: #333333;
+            --success: #2d8a4e;
+            --error: #c0392b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background: var(--dark);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .navbar .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 2rem 7rem;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1548625149-fc4a29cf7092?w=1920&q=80') center/cover no-repeat;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26,26,46,0.92) 0%, rgba(22,33,62,0.88) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201,168,76,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title .subtitle {
+            color: var(--gold);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .section-title .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* ===== EVENTOS ===== */
+        .eventos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .evento-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .evento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .evento-card.selected {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(201,168,76,0.2);
+        }
+
+        .evento-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .evento-info {
+            padding: 1.5rem;
+        }
+
+        .evento-info h3 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .evento-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .evento-info .duracion {
+            display: inline-block;
+            margin-top: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            background: var(--cream);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        /* ===== BOOKING ===== */
+        .booking-container {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+            padding: 2.5rem;
+            display: none;
+        }
+
+        .booking-container.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .booking-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--cream);
+        }
+
+        .booking-header i {
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        .booking-header h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .booking-header .back-btn {
+            margin-left: auto;
+            background: var(--cream);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text);
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .booking-header .back-btn:hover {
+            background: #e8e0d5;
+        }
+
+        /* Calendario */
+        .calendar-wrapper {
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-header h4 {
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .calendar-nav button {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: var(--white);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calendar-nav button:hover {
+            background: var(--gold);
+            color: var(--white);
+            border-color: var(--gold);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .calendar-grid .day-label {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #888;
+            text-transform: uppercase;
+            padding: 0.5rem 0;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .calendar-day:hover:not(.disabled):not(.selected) {
+            background: var(--gold-light);
+            border-color: var(--gold);
+        }
+
+        .calendar-day.selected {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        .calendar-day.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+            background: #f9f9f9;
+        }
+
+        .calendar-day.today {
+            border-color: var(--navy);
+        }
+
+        .calendar-day.has-events::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            width: 4px;
+            height: 4px;
+            background: var(--success);
+            border-radius: 50%;
+        }
+
+        /* Horarios */
+        .horarios-section {
+            margin-bottom: 2rem;
+        }
+
+        .horarios-section h4 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .horarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .horario-btn {
+            padding: 0.7rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: var(--white);
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .horario-btn:hover:not(.ocupado) {
+            border-color: var(--gold);
+            background: var(--gold-light);
+        }
+
+        .horario-btn.selected {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--dark);
+        }
+
+        .horario-btn.ocupado {
+            background: #f0f0f0;
+            color: #aaa;
+            cursor: not-allowed;
+            border-color: #eee;
+            text-decoration: line-through;
+        }
+
+        /* Formulario */
+        .form-section {
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 16px;
+        }
+
+        .form-section h4 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Lato', sans-serif;
+            transition: border-color 0.3s;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .resumen-reserva {
+            background: var(--dark);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .resumen-reserva h5 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .resumen-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .resumen-item:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            padding-top: 0.8rem;
+            border-top: 2px solid var(--gold);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* ===== DONACIONES ===== */
+        .donaciones-section {
+            position: relative;
+            border-radius: 20px;
+            padding: 3rem;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .donaciones-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1507692049790-de58290a4334?w=1920&q=80') center/cover no-repeat;
+            z-index: 0;
+        }
+
+        .donaciones-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(22,33,62,0.95) 0%, rgba(26,26,46,0.92) 100%);
+            z-index: 1;
+        }
+
+        .donaciones-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .donaciones-info h3 {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .donaciones-info p {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .donaciones-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .donaciones-form {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .donaciones-form h4 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .monto-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .monto-btn {
+            padding: 0.8rem;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: transparent;
+            color: var(--white);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .monto-btn:hover {
+            border-color: var(--gold);
+            background: rgba(201,168,76,0.15);
+        }
+
+        .monto-btn.selected {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--dark);
+        }
+
+        .monto-custom {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .monto-custom::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .monto-custom:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .donar-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .metodos-pago {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.2rem;
+            opacity: 0.7;
+        }
+
+        .metodos-pago i {
+            font-size: 1.5rem;
+        }
+
+        /* ===== MIS RESERVAS ===== */
+        .reservas-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .reserva-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s;
+        }
+
+        .reserva-card:hover {
+            transform: translateX(5px);
+        }
+
+        .reserva-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .reserva-details {
+            flex: 1;
+        }
+
+        .reserva-details h4 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .reserva-details p {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .reserva-status {
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-pendiente {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-confirmada {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-col h4 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-col p, .footer-col a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            line-height: 2;
+            font-size: 0.9rem;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            animation: modalIn 0.4s;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal.success .modal-icon { color: var(--success); }
+        .modal.error .modal-icon { color: var(--error); }
+
+        .modal h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-btn {
+            padding: 0.8rem 2rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 1rem 2rem;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .donaciones-content {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-container {
+                padding: 1.5rem;
+            }
+
+            .calendar-grid {
+                gap: 4px;
+            }
+
+            .calendar-day {
+                font-size: 0.8rem;
+            }
+
+            .reserva-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .reserva-img {
+                width: 100%;
+                height: 150px;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-church"></i>
+            <span>Parroquia San José</span>
+        </div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a onclick="scrollToSection('inicio')">Inicio</a></li>
+            <li><a onclick="scrollToSection('eventos')">Reservar Evento</a></li>
+            <li><a onclick="scrollToSection('mis-reservas')">Mis Reservas</a></li>
+            <li><a onclick="scrollToSection('donaciones')">Donar</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Bienvenidos a la Parroquia San José</h1>
+            <p>Reserva los sacramentos y eventos de tu comunidad. Un espacio de fe, amor y encuentro con Dios.</p>
+            <div class="hero-buttons">
+                <a class="btn btn-primary" onclick="scrollToSection('eventos')">
+                    <i class="fas fa-calendar-check"></i> Reservar Ahora
+                </a>
+                <a class="btn btn-outline" onclick="scrollToSection('donaciones')">
+                    <i class="fas fa-heart"></i> Hacer una Donación
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENTOS -->
+    <section class="section" id="eventos">
+        <div class="section-title">
+            <p class="subtitle">Sacramentos & Eventos</p>
+            <h2>Reserva tu Evento</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="eventos-grid" id="eventosGrid">
+            <div class="evento-card" onclick="selectEvento('bautismo')">
+                <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&q=80" alt="Bautismo" class="evento-img">
+                <div class="evento-info">
+                    <h3>Bautismo</h3>
+                    <p>El primer sacramento de iniciación cristiana.</p>
+                    <span class="duracion"><i class="fas fa-clock"></i> 45 min</span>
+                </div>
+            </div>
+            <div class="evento-card" onclick="selectEvento('boda')">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80" alt="Boda" class="evento-img">
+                <div class="evento-info">
+                    <h3>Boda</h3>
+                    <p>El sacramento del matrimonio cristiano.</p>
+                    <span class="duracion"><i class="fas fa-clock"></i> 1h 30min</span>
+                </div>
+            </div>
+            <div class="evento-card" onclick="selectEvento('comunion')">
+                <img src="https://images.unsplash.com/photo-1548625149-fc4a29cf7092?w=600&q=80" alt="Primera Comunión" class="evento-img">
+                <div class="evento-info">
+                    <h3>Primera Comunión</h3>
+                    <p>Recibir a Jesús por primera vez.</p>
+                    <span class="duracion"><i class="fas fa-clock"></i> 1h</span>
+                </div>
+            </div>
+            <div class="evento-card" onclick="selectEvento('confirmacion')">
+                <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=600&q=80" alt="Confirmación" class="evento-img">
+                <div class="evento-info">
+                    <h3>Confirmación</h3>
+                    <p>Fortalecer la fe con el Espíritu Santo.</p>
+                    <span class="duracion"><i class="fas fa-clock"></i> 1h</span>
+                </div>
+            </div>
+            <div class="evento-card" onclick="selectEvento('funeral')">
+                <img src="https://images.unsplash.com/photo-1514539079130-25950c84af65?w=600&q=80" alt="Funeral" class="evento-img">
+                <div class="evento-info">
+                    <h3>Funeral</h3>
+                    <p>Oración por el descanso eterno.</p>
+                    <span class="duracion"><i class="fas fa-clock"></i> 1h</span>
+                </div>
+            </div>
+            <div class="evento-card" onclick="selectEvento('grupo')">
+                <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=600&q=80" alt="Grupo de Oración" class="evento-img">
+                <div class="evento-info">
+                    <h3>Grupo de Oración</h3>
+                    <p>Reuniones de comunidad y fe.</p>
+                    <span class="duracion"><i class="fas fa-clock"></i> 1h</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOOKING FORM -->
+        <div class="booking-container" id="bookingContainer">
+            <div class="booking-header">
+                <i id="bookingIcon" class="fas fa-water"></i>
+                <h3 id="bookingTitle">Bautismo</h3>
+                <button class="back-btn" onclick="closeBooking()">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+            </div>
+
+            <!-- Calendario -->
+            <div class="calendar-wrapper">
+                <div class="calendar-header">
+                    <h4 id="calendarMonth">Mayo 2026</h4>
+                    <div class="calendar-nav">
+                        <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- JS genera los días -->
+                </div>
+            </div>
+
+            <!-- Horarios -->
+            <div class="horarios-section" id="horariosSection" style="display:none;">
+                <h4><i class="fas fa-clock"></i> Selecciona un horario</h4>
+                <div class="horarios-grid" id="horariosGrid">
+                    <!-- JS genera los horarios -->
+                </div>
+            </div>
+
+            <!-- Formulario -->
+            <div class="form-section" id="formSection" style="display:none;">
+                <h4><i class="fas fa-user"></i> Datos de la Reserva</h4>
+                <form id="reservaForm" onsubmit="submitReserva(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nombre completo</label>
+                            <input type="text" id="nombre" required placeholder="Ej: María González">
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="tel" id="telefono" required placeholder="Ej: +595 981 123 456">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email" required placeholder="Ej: maria@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Cantidad de personas</label>
+                            <input type="number" id="cantidad" min="1" max="200" value="1" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Notas adicionales</label>
+                            <textarea id="notas" placeholder="Algún requerimiento especial..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="resumen-reserva">
+                        <h5><i class="fas fa-receipt"></i> Resumen de tu Reserva</h5>
+                        <div class="resumen-item">
+                            <span>Evento:</span>
+                            <span id="resumenEvento">-</span>
+                        </div>
+                        <div class="resumen-item">
+                            <span>Fecha:</span>
+                            <span id="resumenFecha">-</span>
+                        </div>
+                        <div class="resumen-item">
+                            <span>Horario:</span>
+                            <span id="resumenHorario">-</span>
+                        </div>
+                        <div class="resumen-item">
+                            <span>Total estimado:</span>
+                            <span id="resumenTotal">Consultar con la parroquia</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary submit-btn">
+                        <i class="fas fa-check-circle"></i> Confirmar Reserva
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- MIS RESERVAS -->
+    <section class="section" id="mis-reservas">
+        <div class="section-title">
+            <p class="subtitle">Tus Reservas</p>
+            <h2>Mis Reservas</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="reservas-list" id="reservasList">
+            <div style="text-align:center; padding:3rem; color:#888;">
+                <i class="fas fa-calendar" style="font-size:3rem; margin-bottom:1rem; opacity:0.3;"></i>
+                <p>Aún no tienes reservas. ¡Reserva tu primer evento!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DONACIONES -->
+    <section class="section" id="donaciones">
+        <div class="section-title">
+            <p class="subtitle">Apoya a tu comunidad</p>
+            <h2>Donaciones</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="donaciones-section">
+            <div class="donaciones-bg"></div>
+            <div class="donaciones-overlay"></div>
+            <div class="donaciones-content">
+                <div class="donaciones-info">
+                    <h3>Tu generosidad hace la diferencia</h3>
+                    <p>Las donaciones nos permiten mantener nuestra parroquia, apoyar a las familias necesitadas, realizar obras sociales y seguir llevando la palabra de Dios a nuestra comunidad. Cada aporte, por pequeño que sea, es una bendición.</p>
+                    <div class="donaciones-stats">
+                        <div class="stat">
+                            <div class="stat-number">1,240</div>
+                            <div class="stat-label">Familias ayudadas</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">56</div>
+                            <div class="stat-label">Obras este año</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">₲2.4M</div>
+                            <div class="stat-label">Recaudado 2026</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="donaciones-form">
+                    <h4><i class="fas fa-hand-holding-heart"></i> Hacer una Donación</h4>
+                    <div class="monto-options">
+                        <button class="monto-btn" onclick="selectMonto(this, 10000)">₲10.000</button>
+                        <button class="monto-btn" onclick="selectMonto(this, 25000)">₲25.000</button>
+                        <button class="monto-btn" onclick="selectMonto(this, 50000)">₲50.000</button>
+                        <button class="monto-btn" onclick="selectMonto(this, 100000)">₲100.000</button>
+                        <button class="monto-btn" onclick="selectMonto(this, 250000)">₲250.000</button>
+                        <button class="monto-btn" onclick="selectMonto(this, 500000)">₲500.000</button>
+                    </div>
+                    <input type="number" class="monto-custom" id="montoCustom" placeholder="Otro monto..." oninput="clearMontoSelection()">
+                    <button class="btn btn-primary donar-btn" onclick="donar()">
+                        <i class="fas fa-heart"></i> Donar Ahora
+                    </button>
+                    <div class="metodos-pago">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4><i class="fas fa-church"></i> Parroquia San José</h4>
+                <p>Un lugar de encuentro con Dios y con los hermanos. Te esperamos con los brazos abiertos.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Mcal. López 1234, Asunción</p>
+                <p><i class="fas fa-phone"></i> (021) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@parroquiasanjose.org.py</p>
+            </div>
+            <div class="footer-col">
+                <h4>Horarios de Misa</h4>
+                <p>Lunes a Viernes: 7:00 y 19:00 hs</p>
+                <p>Sábados: 18:00 hs</p>
+                <p>Domingos: 8:00, 10:00 y 19:00 hs</p>
+            </div>
+            <div class="footer-col">
+                <h4>Redes Sociales</h4>
+                <a href="#"><i class="fab fa-facebook"></i> Facebook</a><br>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a><br>
+                <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Parroquia San José. Con amor y fe para nuestra comunidad. 🙏</p>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-icon" id="modalIcon"></div>
+            <h3 id="modalTitle"></h3>
+            <p id="modalMessage"></p>
+            <button class="btn btn-primary modal-btn" onclick="closeModal()">Aceptar</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== ESTADO =====
+        let currentEvento = null;
+        let currentDate = new Date();
+        let selectedDate = null;
+        let selectedHorario = null;
+        let selectedMonto = null;
+        let reservas = JSON.parse(localStorage.getItem('reservasParroquia')) || [];
+
+        const eventosData = {
+            bautismo: { 
+                nombre: 'Bautismo', 
+                icono: 'fa-water', 
+                img: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=200&q=80',
+                color: 'linear-gradient(135deg, #667eea, #764ba2)' 
+            },
+            boda: { 
+                nombre: 'Boda', 
+                icono: 'fa-ring', 
+                img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=200&q=80',
+                color: 'linear-gradient(135deg, #f093fb, #f5576c)' 
+            },
+            comunion: { 
+                nombre: 'Primera Comunión', 
+                icono: 'fa-bread-slice', 
+                img: 'https://images.unsplash.com/photo-1548625149-fc4a29cf7092?w=200&q=80',
+                color: 'linear-gradient(135deg, #4facfe, #00f2fe)' 
+            },
+            confirmacion: { 
+                nombre: 'Confirmación', 
+                icono: 'fa-dove', 
+                img: 'https://images.unsplash.com/photo-1507692049790-de58290a4334?w=200&q=80',
+                color: 'linear-gradient(135deg, #43e97b, #38f9d7)' 
+            },
+            funeral: { 
+                nombre: 'Funeral', 
+                icono: 'fa-cross', 
+                img: 'https://images.unsplash.com/photo-1514539079130-25950c84af65?w=200&q=80',
+                color: 'linear-gradient(135deg, #fa709a, #fee140)' 
+            },
+            grupo: { 
+                nombre: 'Grupo de Oración', 
+                icono: 'fa-users', 
+                img: 'https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=200&q=80',
+                color: 'linear-gradient(135deg, #a8edea, #fed6e3)' 
+            }
+        };
+
+        const horariosDisponibles = [
+            '07:00', '08:00', '09:00', '10:00', '11:00', '12:00',
+            '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'
+        ];
+
+        // ===== UTILIDADES =====
+        function formatFechaPY(date) {
+            const d = String(date.getDate()).padStart(2, '0');
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const y = date.getFullYear();
+            return `${d}/${m}/${y}`;
+        }
+
+        function formatGuaranies(numero) {
+            return '₲' + Number(numero).toLocaleString('es-PY');
+        }
+
+        // ===== NAVEGACIÓN =====
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // ===== SELECCIÓN DE EVENTO =====
+        function selectEvento(tipo) {
+            currentEvento = tipo;
+            const data = eventosData[tipo];
+
+            // Marcar card seleccionada
+            document.querySelectorAll('.evento-card').forEach(c => c.classList.remove('selected'));
+            event.target.closest('.evento-card').classList.add('selected');
+
+            // Mostrar booking
+            document.getElementById('eventosGrid').style.display = 'none';
+            document.getElementById('bookingContainer').classList.add('active');
+
+            // Actualizar header
+            document.getElementById('bookingIcon').className = 'fas ' + data.icono;
+            document.getElementById('bookingTitle').textContent = data.nombre;
+
+            // Reset
+            selectedDate = null;
+            selectedHorario = null;
+            document.getElementById('horariosSection').style.display = 'none';
+            document.getElementById('formSection').style.display = 'none';
+
+            renderCalendar();
+            updateResumen();
+        }
+
+        function closeBooking() {
+            document.getElementById('bookingContainer').classList.remove('active');
+            document.getElementById('eventosGrid').style.display = 'grid';
+            document.querySelectorAll('.evento-card').forEach(c => c.classList.remove('selected'));
+            currentEvento = null;
+        }
+
+        // ===== CALENDARIO =====
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+                'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            document.getElementById('calendarMonth').textContent = monthNames[month] + ' ' + year;
+
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+
+            const dayLabels = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            dayLabels.forEach(d => {
+                const el = document.createElement('div');
+                el.className = 'day-label';
+                el.textContent = d;
+                grid.appendChild(el);
+            });
+
+            // Espacios vacíos
+            for (let i = 0; i < firstDay; i++) {
+                const el = document.createElement('div');
+                grid.appendChild(el);
+            }
+
+            const today = new Date();
+            today.setHours(0,0,0,0);
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const el = document.createElement('div');
+                el.className = 'calendar-day';
+                el.textContent = day;
+
+                const dateObj = new Date(year, month, day);
+
+                if (dateObj < today) {
+                    el.classList.add('disabled');
+                } else {
+                    if (dateObj.getTime() === today.getTime()) {
+                        el.classList.add('today');
+                    }
+                    // Simular días con eventos
+                    if (Math.random() > 0.7) {
+                        el.classList.add('has-events');
+                    }
+                    el.onclick = () => selectDate(day, el);
+                }
+
+                if (selectedDate && selectedDate.getDate() === day &&
+                    selectedDate.getMonth() === month && selectedDate.getFullYear() === year) {
+                    el.classList.add('selected');
+                }
+
+                grid.appendChild(el);
+            }
+        }
+
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function selectDate(day, el) {
+            document.querySelectorAll('.calendar-day').forEach(d => d.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
+            renderHorarios();
+            updateResumen();
+        }
+
+        // ===== HORARIOS =====
+        function renderHorarios() {
+            const grid = document.getElementById('horariosGrid');
+            grid.innerHTML = '';
+            document.getElementById('horariosSection').style.display = 'block';
+
+            horariosDisponibles.forEach(h => {
+                const btn = document.createElement('button');
+                btn.className = 'horario-btn';
+                btn.textContent = h + ' hs';
+
+                // Simular algunos ocupados
+                if (Math.random() > 0.75) {
+                    btn.classList.add('ocupado');
+                } else {
+                    btn.onclick = () => selectHorario(h, btn);
+                }
+
+                if (selectedHorario === h) {
+                    btn.classList.add('selected');
+                }
+
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectHorario(hora, btn) {
+            document.querySelectorAll('.horario-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedHorario = hora;
+            document.getElementById('formSection').style.display = 'block';
+            updateResumen();
+        }
+
+        // ===== RESUMEN =====
+        function updateResumen() {
+            const data = eventosData[currentEvento];
+            document.getElementById('resumenEvento').textContent = data ? data.nombre : '-';
+            document.getElementById('resumenFecha').textContent = selectedDate ? formatFechaPY(selectedDate) : '-';
+            document.getElementById('resumenHorario').textContent = selectedHorario ? selectedHorario + ' hs' : '-';
+        }
+
+        // ===== SUBMIT RESERVA =====
+        function submitReserva(e) {
+            e.preventDefault();
+
+            if (!selectedDate || !selectedHorario) {
+                showModal('error', 'Faltan datos', 'Por favor seleccioná una fecha y un horario.');
+                return;
+            }
+
+            const reserva = {
+                id: Date.now(),
+                evento: currentEvento,
+                eventoNombre: eventosData[currentEvento].nombre,
+                fecha: selectedDate.toISOString(),
+                horario: selectedHorario,
+                nombre: document.getElementById('nombre').value,
+                telefono: document.getElementById('telefono').value,
+                email: document.getElementById('email').value,
+                cantidad: document.getElementById('cantidad').value,
+                notas: document.getElementById('notas').value,
+                estado: 'confirmada',
+                fechaReserva: new Date().toISOString()
+            };
+
+            reservas.push(reserva);
+            localStorage.setItem('reservasParroquia', JSON.stringify(reservas));
+
+            showModal('success', '¡Reserva Confirmada!', 
+                'Tu ' + reserva.eventoNombre + ' ha sido reservado para el ' + 
+                formatFechaPY(selectedDate) + ' a las ' + selectedHorario + ' hs.');
+
+            // Reset form
+            document.getElementById('reservaForm').reset();
+            closeBooking();
+            renderReservas();
+        }
+
+        // ===== MIS RESERVAS =====
+        function renderReservas() {
+            const list = document.getElementById('reservasList');
+
+            if (reservas.length === 0) {
+                list.innerHTML = `
+                    <div style="text-align:center; padding:3rem; color:#888;">
+                        <i class="fas fa-calendar" style="font-size:3rem; margin-bottom:1rem; opacity:0.3;"></i>
+                        <p>Aún no tienes reservas. ¡Reserva tu primer evento!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = '';
+            reservas.sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
+
+            reservas.forEach(r => {
+                const fecha = new Date(r.fecha);
+                const data = eventosData[r.evento];
+                const card = document.createElement('div');
+                card.className = 'reserva-card';
+                card.innerHTML = `
+                    <img src="${data.img}" alt="${r.eventoNombre}" class="reserva-img">
+                    <div class="reserva-details">
+                        <h4>${r.eventoNombre}</h4>
+                        <p><i class="fas fa-calendar"></i> ${formatFechaPY(fecha)} | 
+                           <i class="fas fa-clock"></i> ${r.horario} hs | 
+                           <i class="fas fa-user"></i> ${r.nombre}</p>
+                    </div>
+                    <span class="reserva-status status-${r.estado}">${r.estado}</span>
+                    <button class="btn btn-outline" style="padding:0.5rem 1rem; font-size:0.8rem;" onclick="cancelarReserva(${r.id})">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function cancelarReserva(id) {
+            if (!confirm('¿Estás seguro de que querés cancelar esta reserva?')) return;
+
+            reservas = reservas.filter(r => r.id !== id);
+            localStorage.setItem('reservasParroquia', JSON.stringify(reservas));
+            renderReservas();
+            showModal('success', 'Reserva Cancelada', 'La reserva ha sido cancelada correctamente.');
+        }
+
+        // ===== DONACIONES =====
+        function selectMonto(btn, monto) {
+            document.querySelectorAll('.monto-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedMonto = monto;
+            document.getElementById('montoCustom').value = '';
+        }
+
+        function clearMontoSelection() {
+            document.querySelectorAll('.monto-btn').forEach(b => b.classList.remove('selected'));
+            selectedMonto = null;
+        }
+
+        function donar() {
+            const monto = selectedMonto || document.getElementById('montoCustom').value;
+
+            if (!monto || monto <= 0) {
+                showModal('error', 'Monto inválido', 'Por favor seleccioná o ingresá un monto válido.');
+                return;
+            }
+
+            showModal('success', '¡Gracias por tu donación!', 
+                'Tu aporte de ' + formatGuaranies(monto) + ' será procesado. Dios te bendiga por tu generosidad. 🙏');
+
+            // Limpiar
+            document.querySelectorAll('.monto-btn').forEach(b => b.classList.remove('selected'));
+            document.getElementById('montoCustom').value = '';
+            selectedMonto = null;
+        }
+
+        // ===== MODAL =====
+        function showModal(type, title, message) {
+            const overlay = document.getElementById('modalOverlay');
+            const modal = document.getElementById('modal');
+            
+            modal.className = 'modal ' + type;
+            document.getElementById('modalIcon').innerHTML = type === 'success' 
+                ? '<i class="fas fa-check-circle"></i>' 
+                : '<i class="fas fa-exclamation-circle"></i>';
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            
+            overlay.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+
+        // ===== INICIALIZACIÓN =====
+        document.addEventListener('DOMContentLoaded', () => {
+            renderReservas();
+        });
+    </script>
+</body>
+</html>
